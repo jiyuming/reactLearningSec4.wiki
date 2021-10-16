@@ -13,7 +13,8 @@ created a fragment displays a title and a button, failed. (index.css: .btn{...} 
 3.1 use React.useState() to retrieve the array data\
 3.2 return a React.Fragment
 ```javascript
-<React.Fragment>...</React.Fragment>
+<React.Fragment>...</React.Fragment> // or
+<>...</>
 ```
 3.3 use .map() to get each item from the array and display it
 ```javascript
@@ -29,5 +30,21 @@ return(...);
   const removeItem = (id) => {
     let newPeople = people.filter((person) => { person.id !== id; }); // correction: people.filter((person) => person.id !== id ); 
     setPeople(newPeople);                                            // the callback in .filter returns a boolean, so person.id != id is a condition
+  };
+```
+### 4. change the state of an object's property value, using spread operator
+```javascript
+setPerson({...person, message:'message changed'})
+```
+### 5. display a counter, with three buttons: Decrease, Increase, Reset
+###     add a increase button that increases the counter 2 sec later, when clicking the button continuely during the 2 sec, how to increase based on current state
+```javascript
+  const complexSetValue = () => {
+    setTimeout(() => {
+      // setValue(value + 1);
+      setValue((prevState) => {
+        return prevState + 1;
+      });
+    }, 2000);
   };
 ```
