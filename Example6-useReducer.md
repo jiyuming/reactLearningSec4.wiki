@@ -13,3 +13,5 @@ const defaultState = {                 // a state value
 const Index = () => {
   const [state, dispatch] = useReducer(reducer, defaultState);...
 ```
+
+### 2. an input field, add button, show modal: entered name, submit, show modal, display list; empty input, submit, show modal, display list
